@@ -77,7 +77,7 @@ button:disabled{opacity:.65;cursor:default}button:focus-visible,a:focus-visible{
 <label class="check"><input type="checkbox" id="bundle" name="bundle" value="Yes"><span>Add the $10 binder bundle<small>A5 notebook + double-sided wooden or metal keychain.</small></span></label>
 <label class="check" id="pickupRow" hidden><input type="checkbox" id="pickup" name="notebook_picked_up" value="Yes" disabled><span>I picked up my notebook at the show.</span></label>
 </div>
-<button id="submitBtn" type="submit">Submit deposit details</button>
+<button id="submitBtn" type="submit" disabled>Submit deposit details</button>
 <p id="status" class="status" aria-live="polite" role="status"></p>
 </form>
 <p class="footer">Questions? Ask us at the table or <a href="mailto:orders@dumpsterfirelabs.dev">email DFL</a>.</p>
@@ -100,6 +100,7 @@ bundle.addEventListener("change",()=>{
 });
 let submitting=false;
 form.noValidate=true;
+btn.disabled=false;
 form.addEventListener("submit",async event=>{
   event.preventDefault();
   if(submitting)return;
@@ -108,8 +109,8 @@ form.addEventListener("submit",async event=>{
   const name=nameField.value.trim();
   const data=new FormData(form);
   data.set("name",name);
-  data.set("email",email.value.trim());
-  data.set("phone",phone.value.trim());
+  if(email.value.trim())data.set("email",email.value.trim());else data.delete("email");
+  if(phone.value.trim())data.set("phone",phone.value.trim());else data.delete("phone");
   data.set("design_request",design.value.trim());
   data.set("bundle",bundle.checked?"Yes":"No");
   data.set("notebook_picked_up",bundle.checked&&pickup.checked?"Yes":"No");
