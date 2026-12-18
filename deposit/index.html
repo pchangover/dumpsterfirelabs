@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Reserve a custom Dumpster Fire Labs binder at a show.">
+<title>Reserve your binder | Dumpster Fire Labs</title>
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#191919;--text:#f5f1ea;--muted:#bdb7ad;--accent:#ff6b1a;--accent2:#ff3d21;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% 0%,rgba(255,107,26,.14),transparent 43%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+main{width:min(100% - 28px,600px);margin:auto;padding:25px 0 40px}
+.brand{display:inline-block;color:var(--text);text-decoration:none;font-weight:900;font-size:1.03rem;letter-spacing:-.03em;margin:0 0 24px}.brand span{color:var(--accent)}
+h1{font-size:clamp(2rem,7.4vw,3rem);line-height:1.06;letter-spacing:-.045em;margin:0 0 12px}
+p{margin:0 0 16px}.lead{color:var(--muted);font-size:.98rem}
+.deposit{border:1px solid rgba(255,107,26,.4);border-radius:14px;padding:14px 16px;margin:20px 0;background:rgba(255,107,26,.08)}
+.deposit strong{color:#ffd1af;display:block;font-size:1.05rem}.deposit p{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+form{padding:clamp(16px,4vw,24px);border-radius:20px;background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 36px rgba(0,0,0,.25)}
+.field{margin-bottom:18px}label,.field-title{font-weight:750;font-size:.95rem;display:block;margin:0 0 7px}
+.required{color:#ffae78}.hint{display:block;color:var(--muted);font-size:.83rem;margin:5px 0 0}
+input:not([type=checkbox]),textarea,select{display:block;width:100%;font:inherit;font-size:16px;padding:12px 13px;min-height:48px;border:1px solid var(--line);border-radius:11px;background:#111;color:var(--text);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,107,26,.18)}
+input::placeholder,textarea::placeholder{color:#908a83}textarea{min-height:106px;resize:vertical}
+.contact{display:grid;gap:10px}fieldset{min-width:0;border:none;padding:0;margin:0 0 18px}legend{padding:0;font-weight:750;font-size:.95rem;margin-bottom:4px}.contact label{font-size:.84rem;font-weight:600;color:var(--muted);margin-bottom:5px}
+.check{display:flex;align-items:flex-start;gap:11px;padding:13px 12px;border:1px solid var(--line);border-radius:11px;background:#141414;cursor:pointer;font-weight:650;margin:0}.check input{width:19px;height:19px;flex:none;accent-color:var(--accent);margin:3px 0 0}.check span small{font-size:.83rem;color:var(--muted);display:block;font-weight:400;line-height:1.45;margin-top:4px}
+#pickupRow{margin:9px 0 0 12px}
+button{width:100%;border:0;border-radius:12px;color:#fff;background:linear-gradient(100deg,var(--accent),var(--accent2));font:inherit;font-weight:850;min-height:51px;padding:12px 15px;cursor:pointer;box-shadow:0 8px 25px rgba(255,75,30,.2)}
+button:disabled{opacity:.65;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #ffb77e;outline-offset:3px}
+.status{display:none;margin:12px 0 0;border-radius:11px;padding:12px;font-size:.9rem;overflow-wrap:anywhere}.status:not(:empty){display:block}.status.error{background:#442023;color:#ffd3d3}.status.success{background:#19362e;color:#d0ffdf}.status.pending{background:#252525;color:var(--muted)}
+.footer{text-align:center;color:var(--muted);font-size:.82rem;margin:17px 0}.footer a{color:#ffb480}
+[hidden]{display:none!important}.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(min-width:540px){.contact{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Dumpster Fire <span>Labs</span></a>
+<header>
+<h1>Reserve your custom binder.</h1>
+<p class="lead">Tell us what you want. We'll contact you to work through the design and remaining order details.</p>
+</header>
+<div class="deposit">
+<strong>$20 show deposit</strong>
+<p>Pay at our table first. Your deposit is applied to your agreed order total. This form records your details; it does not process or verify payment.</p>
+</div>
+<noscript><p>Please ask us at the table to record your order; this form requires JavaScript to validate your contact information.</p></noscript>
+<form id="depositForm" action="https://formspree.io/f/xaenpzge" method="POST">
+<input type="hidden" name="form_type" value="Show deposit">
+<input type="hidden" name="deposit_amount" value="20">
+<div class="hp" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+<div class="field">
+<label for="name">Your name <span class="required" aria-label="required">*</span></label>
+<input id="name" name="name" autocomplete="name" placeholder="Full name" required maxlength="100">
+</div>
+<fieldset>
+<legend>How can we reach you? <span class="required" aria-label="required">*</span></legend>
+<p class="hint" id="contactHint">Enter an email address, phone number, or both.</p>
+<div class="contact">
+<div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="160" aria-describedby="contactHint"></div>
+<div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567" maxlength="40" aria-describedby="contactHint"></div>
+</div>
+</fieldset>
+<div class="field">
+<label for="design">What do you want your binder to be? <span class="required" aria-label="required">*</span></label>
+<textarea id="design" name="design_request" required maxlength="1500" placeholder="Favorite Pokémon, colors, binder size, artwork ideas…"></textarea>
+</div>
+<div class="field">
+<label for="method">How did you pay your deposit? <span class="required" aria-label="required">*</span></label>
+<select id="method" name="deposit_payment_method" required>
+<option value="" disabled selected>Select payment method</option>
+<option>Cash</option><option>Venmo</option><option>Cash App</option><option>PayPal</option><option>Other</option>
+</select>
+<p class="hint">Do not enter card numbers, account credentials, or other payment details.</p>
+</div>
+<div class="field">
+<label class="check"><input type="checkbox" id="bundle" name="bundle" value="Yes"><span>Add the $10 binder bundle<small>A5 notebook + double-sided wooden or metal keychain.</small></span></label>
+<label class="check" id="pickupRow" hidden><input type="checkbox" id="pickup" name="notebook_picked_up" value="Yes" disabled><span>I picked up my notebook at the show.</span></label>
+</div>
+<button id="submitBtn" type="submit" disabled>Submit deposit details</button>
+<p id="status" class="status" aria-live="polite" role="status"></p>
+</form>
+<p class="footer">Questions? Ask us at the table or <a href="mailto:orders@dumpsterfirelabs.dev">email DFL</a>.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const form=$("depositForm"),btn=$("submitBtn"),status=$("status"),email=$("email"),phone=$("phone"),nameField=$("name"),design=$("design"),bundle=$("bundle"),pickup=$("pickup");
+function validate(){
+  nameField.setCustomValidity(nameField.value.trim()?"":"Please enter your name.");
+  design.setCustomValidity(design.value.trim()?"":"Tell us a little about the binder you want.");
+  email.setCustomValidity(email.value.trim()||phone.value.trim()?"":"Enter an email or phone number.");
+  phone.setCustomValidity(phone.value.trim()&&phone.value.replace(/\D/g,"").length<7?"Please enter a valid contact phone number.":"");
+}
+for(const field of [email,phone,nameField,design])field.addEventListener("input",validate);
+bundle.addEventListener("change",()=>{
+  $("pickupRow").hidden=!bundle.checked;
+  pickup.disabled=!bundle.checked;
+  if(!bundle.checked)pickup.checked=false;
+});
+let submitting=false;
+form.noValidate=true;
+btn.disabled=false;
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(submitting)return;
+  validate();
+  if(!form.reportValidity())return;
+  const name=nameField.value.trim();
+  const data=new FormData(form);
+  data.set("name",name);
+  if(email.value.trim())data.set("email",email.value.trim());else data.delete("email");
+  if(phone.value.trim())data.set("phone",phone.value.trim());else data.delete("phone");
+  data.set("design_request",design.value.trim());
+  data.set("bundle",bundle.checked?"Yes":"No");
+  data.set("notebook_picked_up",bundle.checked&&pickup.checked?"Yes":"No");
+  data.set("payment_verification","Customer-reported; DFL staff to verify");
+  data.set("_subject","SHOW DEPOSIT — "+name.replace(/[\r\n]/g," "));
+  submitting=true;
+  btn.disabled=true;
+  btn.textContent="Submitting…";
+  status.className="status pending";
+  status.textContent="Sending your details…";
+  try{
+    const response=await fetch(form.action,{method:"POST",headers:{Accept:"application/json"},body:data});
+    if(!response.ok)throw new Error("Submission unsuccessful.");
+    status.className="status success";
+    status.textContent="Details received! Thanks, "+name+". We'll be in touch. Your payment will be verified by our team.";
+    form.querySelectorAll("input,textarea,select").forEach(field=>field.disabled=true);
+    btn.textContent="Details submitted";
+  }catch(error){
+    submitting=false;
+    btn.disabled=false;
+    btn.textContent="Submit deposit details";
+    status.className="status error";
+    status.textContent="We couldn't confirm your submission. Your details are still here. Please try again or ask us at the table.";
+  }
+});
+</script>
+</body>
+</html>

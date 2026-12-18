@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow"><title>DFL | Show deposit QR sign</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1efeb;color:#151515;font-family:Arial,Helvetica,sans-serif}
+.sheet{width:min(7.5in,calc(100% - 24px));margin:20px auto;background:white;padding:34px 32px;text-align:center;border:3px solid #151515;border-radius:15px}
+.brand{font-size:clamp(1rem,3.2vw,1.3rem);font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin:0 0 15px}
+h1{margin:0;font-size:clamp(1.9rem,6.7vw,3.2rem);line-height:1.05;letter-spacing:-.045em}
+.deposit{font-size:clamp(1.5rem,5vw,2.5rem);font-weight:900;color:#b93908;margin:23px 0 2px}
+p{font-size:1rem;margin:7px 0;line-height:1.4}.qr{display:block;width:min(3.2in,90%);height:auto;margin:7px auto}.url{font-size:.95rem;font-weight:700;overflow-wrap:anywhere}
+.bundle{margin:20px auto 0;border-top:2px solid #181818;padding-top:17px;font-size:1.15rem;line-height:1.4}.bundle b{display:block;font-size:1.35rem}
+button{display:block;margin:14px auto;padding:10px 24px;border:0;border-radius:8px;background:#161616;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+@page{size:letter portrait;margin:.4in}@media print{body{background:#fff}.sheet{width:100%;margin:0;border-radius:0;padding:28px 24px;break-inside:avoid}button{display:none}}
+</style>
+</head>
+<body>
+<button onclick="window.print()">Print sign</button>
+<main class="sheet">
+<p class="brand">Dumpster Fire Labs</p>
+<h1>Don't see your favorite?<br>We'll make it for you.</h1>
+<p class="deposit">$20 deposit</p>
+<p>Pay at our table, then scan to reserve your custom binder.</p>
+<img class="qr" src="DFL_Deposit_QR.svg" width="740" height="740" alt="QR code for the Dumpster Fire Labs deposit form at https://dumpsterfirelabs.dev/deposit/">
+<p class="url">dumpsterfirelabs.dev/deposit/</p>
+<div class="bundle"><b>Build your bundle for +$10</b>A5 notebook + double-sided keychain.<br>Take your notebook home today!</div>
+<p style="font-size:.83rem;margin-top:17px">Deposit applies toward your agreed order total.</p>
+</main>
+</body></html>
