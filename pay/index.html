@@ -41,6 +41,9 @@
     .zelle-panel{margin-top:8px;padding:15px 14px;border:1px solid var(--line);border-radius:14px;background:#191919;color:var(--text)}
     .zelle-panel p{margin:0 0 11px;color:var(--muted);font-size:.9rem;line-height:1.45}
     .zelle-panel strong{color:var(--text)}
+    .zelle-link{display:flex;align-items:center;justify-content:center;min-height:46px;margin:0 0 13px;padding:10px 14px;border-radius:10px;background:#6d35ce;color:#fff;text-decoration:none;font-weight:800;border:1px solid rgba(255,255,255,.14)}
+    .zelle-link:hover{background:#7b48d5}
+    .zelle-link:focus-visible{outline:3px solid #ffd1b1;outline-offset:3px}
     .zelle-copy-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
     #zelle-phone{color:var(--text);font-weight:800;letter-spacing:.01em;user-select:all}
     #copy-zelle{min-height:44px;border-radius:10px;padding:0 12px;background:#6d35ce;color:#fff;border:1px solid rgba(255,255,255,.14);font:inherit;font-size:.86rem;font-weight:750;cursor:pointer}
@@ -83,7 +86,8 @@
         <span class="arrow" aria-hidden="true">›</span>
       </summary>
       <div class="zelle-panel">
-        <p>Open Zelle in your banking app and send payment to the mobile number below. Confirm the recipient displays <strong>Broderick Yeany</strong>.</p>
+        <a class="zelle-link" href="https://enroll.zellepay.com/qr-codes?data=eyJuYW1lIjoiQlJPREVSSUNLIiwidG9rZW4iOiI3MjQ4NTk1MzU2In0=">Open Zelle payment link</a>
+        <p>If the link does not open your bank app, copy this mobile number and send with Zelle in your banking app. Confirm the recipient displays <strong>Broderick Yeany</strong>.</p>
         <div class="zelle-copy-row">
           <span id="zelle-phone">724-859-5356</span>
           <button type="button" id="copy-zelle">Copy number</button>
