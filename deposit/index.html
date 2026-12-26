@@ -62,6 +62,19 @@ button:disabled{opacity:.65;cursor:default}button:focus-visible,a:focus-visible{
 </div>
 </fieldset>
 <div class="field">
+<label for="city">City <span class="required">*</span></label>
+<input id="city" name="city" autocomplete="address-level2" required pattern=".*\S.*" maxlength="100">
+</div>
+<div class="field">
+<label for="state">State <span class="required">*</span></label>
+<input id="state" name="state" autocomplete="address-level1" required pattern=".*\S.*" maxlength="100">
+</div>
+<div class="field">
+<label for="fulfillment">How would you like to receive your order? <span class="required">*</span></label>
+<select id="fulfillment" name="fulfillment" required><option value="" disabled selected>Select an option</option><option>Local pickup</option><option>Shipping</option><option value="Undecided">Not sure yet</option></select>
+<p class="hint">Shipping, if needed, will be confirmed in your final quote.</p>
+</div>
+<div class="field">
 <label for="design">What do you want your binder to be? <span class="required" aria-label="required">*</span></label>
 <textarea id="design" name="design_request" required maxlength="1500" placeholder="Favorite Pokémon, colors, binder size, artwork ideas…"></textarea>
 </div>
@@ -109,6 +122,8 @@ form.addEventListener("submit",async event=>{
   const name=nameField.value.trim();
   const data=new FormData(form);
   data.set("name",name);
+  data.set("city",$("city").value.trim());
+  data.set("state",$("state").value.trim());
   if(email.value.trim())data.set("email",email.value.trim());else data.delete("email");
   if(phone.value.trim())data.set("phone",phone.value.trim());else data.delete("phone");
   data.set("design_request",design.value.trim());
