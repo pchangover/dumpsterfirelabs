@@ -103,6 +103,9 @@ footer{padding:30px 4px 88px;display:flex;justify-content:space-between;gap:14px
     <section class="step" id="contact">
       <div class="stephead"><div class="num">6</div><div><h2>Your contact information</h2><p class="sub">Send the quote request directly from this page. No email app required.</p></div></div>
       <div class="contact-fields">
+        <label class="field">City <span class="required">*</span><input id="city" name="city" type="text" autocomplete="address-level2" required pattern=".*\S.*" maxlength="100"></label>
+        <label class="field">State <span class="required">*</span><input id="state" name="state" type="text" autocomplete="address-level1" required pattern=".*\S.*" maxlength="100"></label>
+        <fieldset class="wide" style="border:0;padding:0;margin:0"><legend>How would you like to receive your order? <span class="required">*</span></legend><div class="contact-method"><label class="method-option"><input type="radio" name="fulfillment" value="Local pickup" required> Local pickup</label><label class="method-option"><input type="radio" name="fulfillment" value="Shipping"> Shipping</label><label class="method-option"><input type="radio" name="fulfillment" value="Undecided"> Not sure yet</label></div></fieldset>
         <label class="field">Name <span class="required">*</span>
           <input id="customerName" name="name" type="text" autocomplete="name" required placeholder="Your name">
         </label>
@@ -126,7 +129,7 @@ footer{padding:30px 4px 88px;display:flex;justify-content:space-between;gap:14px
     <section class="step total" id="estimate">
       <div class="totaltop">
         <div><div class="total-label">Estimated total</div><div class="tier" id="tierText">Small engraving tier · 160 cards</div></div>
-        <div class="total-price" id="totalPrice">$72</div>
+        <div class="total-price" id="totalPrice">$52</div>
       </div>
       <div class="breakdown" id="breakdown"></div>
       <p class="note">This is a planning estimate, not a final invoice. Binder availability, unusual materials, artwork complexity, shipping destination, and special requests may change the final quote.</p>
@@ -146,7 +149,7 @@ footer{padding:30px 4px 88px;display:flex;justify-content:space-between;gap:14px
     <div class="example-gallery" id="exampleGallery"></div>
   </div>
 </div>
-<div class="floating-subtotal" aria-live="polite"><div class="float-copy"><span class="float-label">Subtotal</span><span class="float-note">before $20 estimated shipping</span></div><div class="float-price" id="floatingSubtotal">$52</div></div>
+<div class="floating-subtotal" aria-live="polite"><div class="float-copy"><span class="float-label">Subtotal</span><span class="float-note">shipping not included</span></div><div class="float-price" id="floatingSubtotal">$52</div></div>
 <script>
 const binderData={
   4:[
@@ -198,7 +201,8 @@ function update(){
   const binderPrice=binder.price;
   const artPrice=art==='custom'?15:0;
   const spinePrice=$('#spine').checked?pricing.spine:0;
-  const ship=20;
+  const fulfillment=selected('fulfillment');
+  const ship=fulfillment==='Shipping'?20:0;
   const subtotal=binderPrice+packagePrice+artPrice+spinePrice;
   const total=subtotal+ship;
 
@@ -207,6 +211,7 @@ function update(){
   $('#spineAmount').textContent=`+$${pricing.spine}`;
 
   $('#floatingSubtotal').textContent=money(subtotal);
+  $('.float-note').textContent=ship?'before $20 estimated shipping':fulfillment==='Local pickup'?'local pickup':'shipping not included';
   $('#totalPrice').textContent=money(total);
   $('#tierText').textContent=`${binder.tier} engraving tier · ${binder.capacity}`;
 
@@ -216,12 +221,12 @@ function update(){
   rows.push([`${size}-pocket ${binder.name.toLowerCase()} binder est.`,money(binder.price)]);
   rows.push(['Custom Artwork', art==='custom' ? '$15' : '$0']);
   if(spinePrice) rows.push(['Engraved spine',`+$${spinePrice}`]);
-  rows.push(['Estimated shipping','+$20']);
+  rows.push(['Estimated shipping',ship?' +$20':fulfillment==='Local pickup'?'$0 (pickup)':'+$20 if shipping is needed']);
 
   $('#breakdown').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
 }
 $$('input[name=size]').forEach(i=>i.addEventListener('change',()=>{renderBinders();setSelectedStyles();update()}));
-$$('input[name=package],input[name=art],#spine').forEach(i=>i.addEventListener('change',update));
+$$('input[name=package],input[name=art],input[name=fulfillment],#spine').forEach(i=>i.addEventListener('change',update));
 function summary(){
   const binder=getBinder(),packName=packageNames[selected('package')];
   const lines=[`Dumpster Fire Labs binder quote`];
@@ -230,7 +235,7 @@ function summary(){
   if($('#customerPhone').value.trim())lines.push(`Phone: ${$('#customerPhone').value.trim()}`);
   lines.push(`Preferred contact: ${selected('contactMethod') || 'Email'}`);
   lines.push('',`${selected('size')}-pocket · ${binder.name} · ${binder.capacity}`,packName,'DFL provides binder',selected('art')==='custom'?'Custom Artwork: $15':'Custom Artwork: $0 (DFL library)');
-  if($('#spine').checked)lines.push('Engraved spine'); lines.push('Estimated shipping: $20');
+  if($('#spine').checked)lines.push('Engraved spine'); lines.push(`Location: ${$('#city').value.trim()}, ${$('#state').value.trim()}`,`Fulfillment: ${selected('fulfillment') || 'Not selected'}`,`Estimated shipping: ${selected('fulfillment')==='Shipping'?'$20':selected('fulfillment')==='Local pickup'?'$0 (pickup)':'$20 additional if shipping is needed'}`);
   if($('#color').value.trim())lines.push(`Binder color: ${$('#color').value.trim()}`); if($('#design').value.trim())lines.push(`Design: ${$('#design').value.trim()}`); const inspiration=$('#inspiration').files[0]; if(inspiration)lines.push(`Inspiration image selected: ${inspiration.name}`); if($('#special').value.trim())lines.push(`Special requests: ${$('#special').value.trim()}`); lines.push(`Estimated total: ${$('#totalPrice').textContent}`); return lines.join('\n');
 }
 $('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('#copyBtn').textContent='Copied ✓';setTimeout(()=>$('#copyBtn').textContent='Copy quote summary ⧉',1300)}catch(e){alert(summary())}});
@@ -275,6 +280,10 @@ $('#builder').addEventListener('submit',async(e)=>{
   data.append('name',$('#customerName').value.trim());
   data.append('email',$('#customerEmail').value.trim());
   data.append('phone',$('#customerPhone').value.trim());
+  data.append('city',$('#city').value.trim());
+  data.append('state',$('#state').value.trim());
+  data.append('fulfillment',selected('fulfillment'));
+  data.append('estimated_shipping',selected('fulfillment')==='Shipping'?'$20':selected('fulfillment')==='Local pickup'?'$0':'Not included; $20 if needed');
   data.append('preferred_contact',selected('contactMethod') || 'Email');
   data.append('binder_size',`${selected('size')}-pocket`);
   data.append('binder_type',binder.name);
